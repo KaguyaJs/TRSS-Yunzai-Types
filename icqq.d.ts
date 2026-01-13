@@ -616,7 +616,29 @@ type MusicFullInfo = {
     musicUrl: string;
     preview: string;
 };
-
+export interface LongMsgElem {
+    type: "long_msg";
+    resid: string;
+}
+export interface MultiMsgElem {
+    type: "multimsg";
+    resid: string;
+    filename: string;
+    title?: string;
+    content?: string;
+    preview?: string[] | string;
+    prompt?: string;
+    compressed?: string;
+}
+/** 泡泡消息 */
+export interface BubbleElem extends Omit<VideoElem, "type"> {
+    type: "bubble";
+}
+export interface ForumElem {
+    type: "forum";
+    id: string;
+    create_time: number;
+}
 /** TEXT (此元素可使用字符串代替) */
 interface TextElem {
     type: "text";
@@ -942,6 +964,9 @@ interface ButtonElem$1 {
   /** 按钮[行][列] */
   data: ButtonType[][]
 }
+/** 可组合发送的元素 */
+type ChainElem = TextElem | FaceElem | BfaceElem | MfaceElem | ImageElem | AtElem | MiraiElem | ReplyElem | ForwardNode | QuoteElem | MarkdownElem | ButtonElem;
+declare const ChainElemTypes: ChainElem["type"][];
 /** 注意：只有`ChainElem`中的元素可以组合发送，其他元素只能单独发送 */
 type MessageElem =
     | TextElem
@@ -970,7 +995,11 @@ type MessageElem =
     | FileElem$1
     | ButtonElem
     | ButtonElem$1
-    | RawElem;
+    | RawElem
+    | LongMsgElem
+    | MultiMsgElem
+    | BubbleElem
+    | ForumElem;
 /** 可通过`sendMsg`发送的类型集合 (字符串、元素对象，或它们的数组) */
 type Sendable = string | MessageElem | (string | MessageElem)[];
 /** 用于构造消息元素 */
@@ -2937,5 +2966,7 @@ export type {
     TextElem,
     VideoElem,
     XmlElem,
-    ForwardElem
+    ForwardElem,
+    ChainElem,
+    ChainElemTypes
 };
