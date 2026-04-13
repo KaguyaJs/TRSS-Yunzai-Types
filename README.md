@@ -1,12 +1,40 @@
 # TRSS-Yunzai-Types
 
 [![pkg.pr.new](https://pkg.pr.new/badge/KaguyaJs/TRSS-Yunzai-Types)](https://pkg.pr.new/~/KaguyaJs/TRSS-Yunzai-Types)
+[![npm version](https://img.shields.io/npm/v/%40kaguyajs%2Ftrss-yunzai-types.svg)](https://www.npmjs.com/package/@kaguyajs/trss-yunzai-types)
+[![npm downloads](https://img.shields.io/npm/dm/%40kaguyajs%2Ftrss-yunzai-types.svg)](https://www.npmjs.com/package/@kaguyajs/trss-yunzai-types)
+[![license](https://img.shields.io/github/license/KaguyaJs/TRSS-Yunzai-Types)](./LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-supported-blue)](https://www.typescriptlang.org/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](../../pulls)
 
-为 [TRSS-Yunzai](https://github.com/TimeRainStarSky/Yunzai) 提供全局对象的 TypeScript 类型支持。
+提供 [TRSS-Yunzai](https://github.com/TimeRainStarSky/Yunzai) 全局对象的 TypeScript 类型支持，提升开发体验与代码提示能力。
 
+> 💡 让 JavaScript 项目也能获得接近 TypeScript 的智能提示与类型补全
 
-> [!TIP]
-> 本项目提供的全局类型仅供参考，如需完整的模块类型支持，可以使用内置类型的 [Fork 版本](https://github.com/KaguyaJs/TRSS-Yunzai) 作为开发环境框架。
+插件开发推荐使用 [TRSS-Yunzai Frok版](https://github.com/KaguyaJs/TRSS-Yunzai)
+
+[插件开发参考文档](https://yunzai-bot.com/dev/) | [TS插件示例模板](https://github.com/KaguyaJs/Yunzai-Plugin-Example-TS) | [TS插件实例参考](https://github.com/KaguyaJs/Yunzai-DF-Plugin)
+
+---
+
+## 功能特点
+
+- 🔥 为 TRSS-Yunzai 注入全局类型定义
+- ⚡ 提供完整的代码补全与类型提示
+- 🧠 改善开发体验，减少查文档成本
+- 🪶 轻量、开箱即用
+
+## 支持环境
+
+本项目基于 TypeScript 语言服务（tsserver），理论上支持所有使用该服务的编辑器，包括但不限于：
+
+- Visual Studio Code
+- WebStorm / IntelliJ IDEA
+- Neovim（需配置 LSP）
+- Sublime Text（需安装相关插件）
+- 其他支持 TypeScript 的编辑器
+
+> ⚠️ 注意：功能效果取决于编辑器的 TypeScript 支持程度及配置情况
 
 ## 使用教程
 
@@ -46,10 +74,10 @@ pnpm add -D @kaguyajs/trss-yunzai-types
 }
 ```
 
-## 已支持全局类型
+## 已支持的全局对象类型提示
 
   > [!IMPORTANT]
-  > 本项目的大部分类型继承自ICQQ.js，对于其他协议端/适配器可能存在不准确性。
+  > 本项目的大部分类型基于 ICQQ 协议，对于其他协议端/适配器可能存在不准确性。
 
  - [x] logger
  - [x] segment
@@ -57,6 +85,8 @@ pnpm add -D @kaguyajs/trss-yunzai-types
  - [x] redis
  - [x] plugin
  - [ ] Renderer
+
+---
 
 ## 在项目中使用
 
