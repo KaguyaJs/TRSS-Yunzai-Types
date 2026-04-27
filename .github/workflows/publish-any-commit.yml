@@ -20,7 +20,7 @@ jobs:
         run: pnpm install
 
       - name: 进行类型检查
-        run: tsc --noEmit
+        run: pnpm run check
 
       - name: 删除开发环境依赖
         run: pnpm pkg delete devDependencies

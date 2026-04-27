@@ -8,7 +8,7 @@ import type { RuleObject, ObjectPaths, Recordable, PathRecord, VNodeLike } from 
 
 export type SupportGuobaFnc<T extends Record<string, any> = Record<string, any>> = () => SupportGuoba<T> | Promise<SupportGuoba<T>>
 
-export interface SupportGuoba<T = Record<string, any>> {
+export interface SupportGuoba<T extends Record<string, any> = Record<string, any>> {
   /** 插件信息 */
   pluginInfo: PluginInfo;
   /** 配置项信息 */

@@ -68,7 +68,7 @@ jobs:
 
       - name: 🔍 进行类型检查
         if: steps.decide.outputs.should_publish == 'true'
-        run: tsc --noEmit
+        run: pnpm run check
 
       - name: 🧾 预览将被打包的内容
         if: steps.decide.outputs.should_publish == 'true'
