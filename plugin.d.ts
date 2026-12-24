@@ -30,10 +30,10 @@ export interface PluginRule {
 export interface PluginTask {
   /** 定时任务名称 */
   name?: string
-  /** 触定时任务方法 */
+  /** 定时任务触发时执行的方法 */
   fnc: () => void | Promise<void>
   /** 
-   * 定时任务corn表达式 
+   * 定时任务 Cron 表达式
    * 
    * `秒 分 时 日 月 星期`
    * 
@@ -52,6 +52,7 @@ export interface PluginTask {
   log?: boolean
 }
 
+/** 插件处理器的注册名称和回调配置 */
 export interface HandlerConfig {
   /** handler 支持的 key（可为字符串或字符串数组） */
   key?: string | string[]
@@ -149,11 +150,13 @@ export interface CustomEvent {
 export interface GroupMessageEvent extends CustomEvent, Omit<BaseGroupMessageEvent, keyof CustomEvent | 'group_id'> {
   /** 群号 */
   group_id: number | string
+  /** 当前消息所属的群，可用于发送消息或管理群成员 */
   group: Group
 }
 
 /** 私聊事件 */
 export interface PrivateMessageEvent extends CustomEvent, Omit<BasePrivatMessageEvent, keyof CustomEvent> {
+  /** 当前私聊对象，可用于获取好友资料和发送私聊消息 */
   friend: Friend
 }
 
@@ -163,6 +166,7 @@ export interface PrivateMessageEvent extends CustomEvent, Omit<BasePrivatMessage
 interface GroupEvent extends GroupMessageEvent {
   /** 是否为群聊 */
   isGroup: true
+  /** 群聊事件没有私聊标记 */
   isPrivate?: never
 }
 
@@ -172,6 +176,7 @@ interface GroupEvent extends GroupMessageEvent {
 interface PrivateEvent extends PrivateMessageEvent {
   /** 是否为私聊 */
   isPrivate: true
+  /** 私聊事件没有群聊标记 */
   isGroup?: never
 }
 
@@ -188,6 +193,7 @@ export type EventKeys = EventTool.ExpandMeaningfulAnyStars<keyof EventMap>
  * Plugin
  */
 declare global {
+  /** 云崽插件基类。传入事件名泛型可推断 this.e 的事件类型。 */
   class plugin<T extends EventKeys = EventKeys> {
     constructor(options?: PluginOptions<T>)
 
@@ -232,6 +238,7 @@ declare global {
             : Event<T>
         : MessageEvent
 
+    /** 回复当前事件，可指定引用、提及和自动撤回。 */
     reply: CustomEvent["reply"]
 
     /**
@@ -255,6 +262,7 @@ declare global {
      * 不传 type 则返回整个 key 的对象
      */
     getContext(type: undefined, isGroup?: boolean): {} | undefined | Record<string, typeof this.e>
+    /** 按处理函数名读取已保存的事件上下文。 */
     getContext(type?: string, isGroup?: boolean): typeof this.e
 
     /**

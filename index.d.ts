@@ -6,9 +6,9 @@ import type { Segment } from "./segment.d.ts"
 
 
 declare global {
-  /** Bot */
+  /** 云崽主对象，可访问机器人实例、消息接口和通用工具。 */
   var Bot: Yunzai & Utils & Record<string, Client | undefined>
-  /** Redis */
+  /** 已连接的 Redis 客户端，用于读写缓存。 */
   var redis: Redis
   /** 构造消息段 */
   var segment: Segment
@@ -23,5 +23,7 @@ export type * from "./plugin.d.ts"
 export type * from "./util.d.ts"
 export type * from "./segment.d.ts"
 export type * from "./redis.d.ts"
+/** ICQQ 协议的消息、联系人和事件类型 */
 export type * as icqq from "./icqq.d.ts"
+/** 锅巴插件信息、配置表单和组件参数类型 */
 export type * as guoba from "./guoba.d.ts"
