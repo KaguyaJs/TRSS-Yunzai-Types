@@ -1,6 +1,10 @@
 {
   "name": "@kaguyajs/trss-yunzai-types",
-  "version": "1.3.3",
+  "version": "1.4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KaguyaJs/TRSS-Yunzai-Types.git"
+  },
   "author": {
     "name": "DenFengLai",
     "url": "https://github.com/DenFengLai",
