@@ -16,7 +16,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">TableActionType</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-call-signature" href="#clearselectedrowkeys-1">clearSelectedRowKeys</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#collapseall-1">collapseAll</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#deleteselectrowbykey-1">deleteSelectRowByKey</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">key</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#deletetabledatarecord-1">deleteTableDataRecord</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">key</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#emit-1">emit</a><span class="tsd-signature-symbol">?</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">event</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">args</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#expandall-1">expandAll</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#expandrows-1">expandRows</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">keys</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#findtabledatarecord-1">findTableDataRecord</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">key</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getcachecolumns-1">getCacheColumns</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getcolumns-1">getColumns</a><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>            <span class="tsd-kind-property">ignoreAction</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">ignoreIndex</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">sort</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getdatasource-1">getDataSource</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#getdatasourcerow">Row</a> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#getdatasourcerow">Row</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getpaginationref-1">getPaginationRef</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getrawdatasource-1">getRawDataSource</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#getrawdatasourcedata">Data</a> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#getrawdatasourcedata">Data</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getrowselection-1">getRowSelection</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getselectrowkeys-1">getSelectRowKeys</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getselectrows-1">getSelectRows</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#getselectrowsrow">Row</a> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#getselectrowsrow">Row</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getshowpagination-1">getShowPagination</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#getsize-1">getSize</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">&quot;small&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;default&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;middle&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;large&quot;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#inserttabledatarecord-1">insertTableDataRecord</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">row</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">index</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#redoheight-1">redoHeight</a><span class="tsd-signature-symbol">()</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#reload-1">reload</a><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-symbol">{</span><br/>            <span class="tsd-kind-property">filterInfo</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">page</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">searchInfo</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">;</span><br/>            <span class="tsd-kind-property">sortInfo</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">;</span><br/>        <span class="tsd-signature-symbol">}</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#scrollto-1">scrollTo</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">position</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#setcachecolumnsbyfield-1">setCacheColumnsByField</a><span class="tsd-signature-symbol">?</span><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">field</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">undefined</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">column</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#setcolumns-1">setColumns</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">columns</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#setloading-1">setLoading</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">loading</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#setpagination-1">setPagination</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">options</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#setprops-1">setProps</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">props</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#setselectedrowkeys-1">setSelectedRowKeys</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">keys</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#setshowpagination-1">setShowPagination</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">visible</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#settabledata-1">setTableData</a><span class="tsd-signature-symbol">&lt;</span><a class="tsd-signature-type tsd-kind-type-parameter" href="#settabledatarow">Row</a> <span class="tsd-signature-symbol">=</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">&gt;</span><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">rows</span><span class="tsd-signature-symbol">:</span> <a class="tsd-signature-type tsd-kind-type-parameter" href="#settabledatarow">Row</a><span class="tsd-signature-symbol">[]</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#updatetabledata-1">updateTableData</a><span class="tsd-signature-symbol">(</span><span class="tsd-kind-parameter">index</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">key</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">,</span> <span class="tsd-kind-parameter">value</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-call-signature" href="#updatetabledatarecord-1">updateTableDataRecord</a><span class="tsd-signature-symbol">(</span><br/>        <span class="tsd-kind-parameter">key</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">,</span><br/>        <span class="tsd-kind-parameter">row</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">,</span><br/>    <span class="tsd-signature-symbol">)</span><span class="tsd-signature-symbol">:</span> <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L232">guoba.d.ts:232</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L232">guoba.d.ts:232</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -70,7 +70,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L253">guoba.d.ts:253</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L253">guoba.d.ts:253</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="collapseall"><span>collapse<wbr/>All</span><a href="#collapseall" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -81,7 +81,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L259">guoba.d.ts:259</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L259">guoba.d.ts:259</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="deleteselectrowbykey"><span>delete<wbr/>Select<wbr/>Row<wbr/>By<wbr/>Key</span><a href="#deleteselectrowbykey" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -96,7 +96,7 @@
 <li><span><span class="tsd-kind-parameter">key</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L251">guoba.d.ts:251</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L251">guoba.d.ts:251</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="deletetabledatarecord"><span>delete<wbr/>Table<wbr/>Data<wbr/>Record</span><a href="#deletetabledatarecord" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -111,7 +111,7 @@
 <li><span><span class="tsd-kind-parameter">key</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L283">guoba.d.ts:283</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L283">guoba.d.ts:283</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="emit"><code class="tsd-tag">Optional</code><span>emit</span><a href="#emit" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -127,7 +127,7 @@
 <li><span><span class="tsd-signature-symbol">...</span><span class="tsd-kind-parameter">args</span>: <span class="tsd-signature-type">unknown</span><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L312">guoba.d.ts:312</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L312">guoba.d.ts:312</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="expandall"><span>expand<wbr/>All</span><a href="#expandall" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -138,7 +138,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L255">guoba.d.ts:255</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L255">guoba.d.ts:255</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="expandrows"><span>expand<wbr/>Rows</span><a href="#expandrows" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -153,7 +153,7 @@
 <li><span><span class="tsd-kind-parameter">keys</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L257">guoba.d.ts:257</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L257">guoba.d.ts:257</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="findtabledatarecord"><span>find<wbr/>Table<wbr/>Data<wbr/>Record</span><a href="#findtabledatarecord" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -168,7 +168,7 @@
 <li><span><span class="tsd-kind-parameter">key</span>: <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L281">guoba.d.ts:281</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L281">guoba.d.ts:281</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getcachecolumns"><span>get<wbr/>Cache<wbr/>Columns</span><a href="#getcachecolumns" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -179,7 +179,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L298">guoba.d.ts:298</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L298">guoba.d.ts:298</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getcolumns"><span>get<wbr/>Columns</span><a href="#getcolumns" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -207,7 +207,7 @@
 </div></li></ul></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L287">guoba.d.ts:287</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L287">guoba.d.ts:287</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getdatasource"><span>get<wbr/>Data<wbr/>Source</span><a href="#getdatasource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -222,7 +222,7 @@
 <li><span id="getdatasourcerow"><span class="tsd-kind-type-parameter">Row</span> = <span class="tsd-signature-type">Recordable</span></span></li></ul></section>
 <h4 class="tsd-returns-title">Returns <a class="tsd-signature-type tsd-kind-type-parameter" href="#getdatasourcerow">Row</a><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L271">guoba.d.ts:271</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L271">guoba.d.ts:271</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getpaginationref"><span>get<wbr/>Pagination<wbr/>Ref</span><a href="#getpaginationref" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -233,7 +233,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L265">guoba.d.ts:265</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L265">guoba.d.ts:265</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getrawdatasource"><span>get<wbr/>Raw<wbr/>Data<wbr/>Source</span><a href="#getrawdatasource" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -248,7 +248,7 @@
 <li><span id="getrawdatasourcedata"><span class="tsd-kind-type-parameter">Data</span> = <span class="tsd-signature-type">Recordable</span></span></li></ul></section>
 <h4 class="tsd-returns-title">Returns <a class="tsd-signature-type tsd-kind-type-parameter" href="#getrawdatasourcedata">Data</a></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L273">guoba.d.ts:273</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L273">guoba.d.ts:273</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getrowselection"><span>get<wbr/>Row<wbr/>Selection</span><a href="#getrowselection" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -259,7 +259,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Recordable</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L310">guoba.d.ts:310</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L310">guoba.d.ts:310</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getselectrowkeys"><span>get<wbr/>Select<wbr/>Row<wbr/>Keys</span><a href="#getselectrowkeys" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -270,7 +270,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L247">guoba.d.ts:247</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L247">guoba.d.ts:247</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getselectrows"><span>get<wbr/>Select<wbr/>Rows</span><a href="#getselectrows" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -285,7 +285,7 @@
 <li><span id="getselectrowsrow"><span class="tsd-kind-type-parameter">Row</span> = <span class="tsd-signature-type">Recordable</span></span></li></ul></section>
 <h4 class="tsd-returns-title">Returns <a class="tsd-signature-type tsd-kind-type-parameter" href="#getselectrowsrow">Row</a><span class="tsd-signature-symbol">[]</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L245">guoba.d.ts:245</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L245">guoba.d.ts:245</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getshowpagination"><span>get<wbr/>Show<wbr/>Pagination</span><a href="#getshowpagination" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -296,7 +296,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">boolean</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L269">guoba.d.ts:269</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L269">guoba.d.ts:269</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="getsize"><span>get<wbr/>Size</span><a href="#getsize" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -307,7 +307,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">&quot;small&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;default&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;middle&quot;</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">&quot;large&quot;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L308">guoba.d.ts:308</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L308">guoba.d.ts:308</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="inserttabledatarecord"><span>insert<wbr/>Table<wbr/>Data<wbr/>Record</span><a href="#inserttabledatarecord" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -323,7 +323,7 @@
 <li><span><code class="tsd-tag">Optional</code><span class="tsd-kind-parameter">index</span>: <span class="tsd-signature-type">number</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L285">guoba.d.ts:285</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L285">guoba.d.ts:285</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="redoheight"><span>redo<wbr/>Height</span><a href="#redoheight" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -334,7 +334,7 @@
 </div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L306">guoba.d.ts:306</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L306">guoba.d.ts:306</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reload"><span>reload</span><a href="#reload" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -366,7 +366,7 @@
 </div></li></ul></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L234">guoba.d.ts:234</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L234">guoba.d.ts:234</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="scrollto"><span>scroll<wbr/>To</span><a href="#scrollto" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -381,7 +381,7 @@
 <li><span><span class="tsd-kind-parameter">position</span>: <span class="tsd-signature-type">string</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L261">guoba.d.ts:261</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L261">guoba.d.ts:261</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setcachecolumnsbyfield"><code class="tsd-tag">Optional</code><span>set<wbr/>Cache<wbr/>Columns<wbr/>By<wbr/>Field</span><a href="#setcachecolumnsbyfield" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -397,7 +397,7 @@
 <li><span><span class="tsd-kind-parameter">column</span>: <span class="tsd-signature-type">Recordable</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L300">guoba.d.ts:300</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L300">guoba.d.ts:300</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setcolumns"><span>set<wbr/>Columns</span><a href="#setcolumns" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -412,7 +412,7 @@
 <li><span><span class="tsd-kind-parameter">columns</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L296">guoba.d.ts:296</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L296">guoba.d.ts:296</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setloading"><span>set<wbr/>Loading</span><a href="#setloading" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -427,7 +427,7 @@
 <li><span><span class="tsd-kind-parameter">loading</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L302">guoba.d.ts:302</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L302">guoba.d.ts:302</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setpagination"><span>set<wbr/>Pagination</span><a href="#setpagination" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -442,7 +442,7 @@
 <li><span><span class="tsd-kind-parameter">options</span>: <span class="tsd-signature-type">Recordable</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L263">guoba.d.ts:263</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L263">guoba.d.ts:263</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setprops"><span>set<wbr/>Props</span><a href="#setprops" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -457,7 +457,7 @@
 <li><span><span class="tsd-kind-parameter">props</span>: <span class="tsd-signature-type">Recordable</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L304">guoba.d.ts:304</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L304">guoba.d.ts:304</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setselectedrowkeys"><span>set<wbr/>Selected<wbr/>Row<wbr/>Keys</span><a href="#setselectedrowkeys" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -472,7 +472,7 @@
 <li><span><span class="tsd-kind-parameter">keys</span>: <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">[]</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L249">guoba.d.ts:249</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L249">guoba.d.ts:249</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="setshowpagination"><span>set<wbr/>Show<wbr/>Pagination</span><a href="#setshowpagination" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -487,7 +487,7 @@
 <li><span><span class="tsd-kind-parameter">visible</span>: <span class="tsd-signature-type">boolean</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Promise</span><span class="tsd-signature-symbol">&lt;</span><span class="tsd-signature-type">void</span><span class="tsd-signature-symbol">&gt;</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L267">guoba.d.ts:267</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L267">guoba.d.ts:267</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="settabledata"><span>set<wbr/>Table<wbr/>Data</span><a href="#settabledata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -506,7 +506,7 @@
 <li><span><span class="tsd-kind-parameter">rows</span>: <a class="tsd-signature-type tsd-kind-type-parameter" href="#settabledatarow">Row</a><span class="tsd-signature-symbol">[]</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L275">guoba.d.ts:275</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L275">guoba.d.ts:275</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatetabledata"><span>update<wbr/>Table<wbr/>Data</span><a href="#updatetabledata" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -523,7 +523,7 @@
 <li><span><span class="tsd-kind-parameter">value</span>: <span class="tsd-signature-type">unknown</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">Recordable</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L277">guoba.d.ts:277</a></li></ul></aside></div></li></ul></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L277">guoba.d.ts:277</a></li></ul></aside></div></li></ul></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="updatetabledatarecord"><span>update<wbr/>Table<wbr/>Data<wbr/>Record</span><a href="#updatetabledatarecord" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <ul class="tsd-signatures">
@@ -539,7 +539,7 @@
 <li><span><span class="tsd-kind-parameter">row</span>: <span class="tsd-signature-type">Recordable</span></span></li></ul></div>
 <h4 class="tsd-returns-title">Returns <span class="tsd-signature-type">void</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Recordable</span></h4><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/guoba.d.ts#L279">guoba.d.ts:279</a></li></ul></aside></div></li></ul></section></section></details></div>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/guoba.d.ts#L279">guoba.d.ts:279</a></li></ul></aside></div></li></ul></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">

@@ -16,7 +16,7 @@
 </div></section>
 <div class="tsd-signature"><span class="tsd-signature-keyword">interface</span> <span class="tsd-kind-interface">Config</span> <span class="tsd-signature-symbol">{</span><br/>    <a class="tsd-kind-property" href="#auto_server">auto_server</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#cache_group_member">cache_group_member</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#data_dir">data_dir</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#ffmpeg_path">ffmpeg_path</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#ffprobe_path">ffprobe_path</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#ignore_self">ignore_self</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#log_config">log_config</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Configuration</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#log_level">log_level</a><span class="tsd-signature-symbol">?:</span> <a href="../types/icqq.LogLevel.html" class="tsd-signature-type tsd-kind-type-alias">LogLevel</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#platform">platform</a><span class="tsd-signature-symbol">?:</span> <a href="../modules/icqq.html" class="tsd-signature-type tsd-kind-namespace">icqq</a><span class="tsd-signature-symbol">.</span><a href="../enums/icqq.Platform.html" class="tsd-signature-type tsd-kind-enum">Platform</a><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#reconn_interval">reconn_interval</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#resend">resend</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#sign_api_addr">sign_api_addr</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/>    <a class="tsd-kind-property" href="#ver">ver</a><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span><span class="tsd-signature-symbol">;</span><br/><span class="tsd-signature-symbol">}</span></div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3303">icqq.d.ts:3303</a></li></ul></aside>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3303">icqq.d.ts:3303</a></li></ul></aside>
 <section class="tsd-panel-group tsd-index-group">
 <section class="tsd-panel tsd-index-panel">
 <details class="tsd-index-content tsd-accordion" open><summary class="tsd-accordion-summary tsd-index-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="../assets/icons.svg#icon-chevronDown"></use></svg>
@@ -47,49 +47,49 @@
 <div class="tsd-comment tsd-typography"><p>自动选择最优服务器(默认true)，关闭后会一直使用<code>msfwifi.3g.qq.com:8080</code>进行连接</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3333">icqq.d.ts:3333</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3333">icqq.d.ts:3333</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="cache_group_member"><code class="tsd-tag">Optional</code><span>cache_<wbr/>group_<wbr/>member</span><a href="#cache_group_member" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">cache_group_member</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>是否缓存群员列表(默认true)，群多的时候(500~1000)会多占据约100MB+内存，关闭后进程只需不到20MB内存</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3331">icqq.d.ts:3331</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3331">icqq.d.ts:3331</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="data_dir"><code class="tsd-tag">Optional</code><span>data_<wbr/>dir</span><a href="#data_dir" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">data_dir</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>数据存储文件夹，需要可写权限，默认主模块下的data文件夹</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3320">icqq.d.ts:3320</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3320">icqq.d.ts:3320</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ffmpeg_path"><code class="tsd-tag">Optional</code><span>ffmpeg_<wbr/>path</span><a href="#ffmpeg_path" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ffmpeg_path</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>FFmpeg 可执行文件的路径</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3335">icqq.d.ts:3335</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3335">icqq.d.ts:3335</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ffprobe_path"><code class="tsd-tag">Optional</code><span>ffprobe_<wbr/>path</span><a href="#ffprobe_path" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ffprobe_path</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>FFprobe 可执行文件的路径</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3337">icqq.d.ts:3337</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3337">icqq.d.ts:3337</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ignore_self"><code class="tsd-tag">Optional</code><span>ignore_<wbr/>self</span><a href="#ignore_self" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ignore_self</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>过滤自己的消息，默认<code>true</code></p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3316">icqq.d.ts:3316</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3316">icqq.d.ts:3316</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="log_config"><code class="tsd-tag">Optional</code><span>log_<wbr/>config</span><a href="#log_config" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">log_config</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span> <span class="tsd-signature-symbol">|</span> <span class="tsd-signature-type">Configuration</span></div>
 <div class="tsd-comment tsd-typography"><p>log4js配置</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3314">icqq.d.ts:3314</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3314">icqq.d.ts:3314</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="log_level"><code class="tsd-tag">Optional</code><span>log_<wbr/>level</span><a href="#log_level" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">log_level</span><span class="tsd-signature-symbol">?:</span> <a href="../types/icqq.LogLevel.html" class="tsd-signature-type tsd-kind-type-alias">LogLevel</a></div>
@@ -97,14 +97,14 @@
 打印日志会降低性能，若消息量巨大建议修改此参数</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3308">icqq.d.ts:3308</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3308">icqq.d.ts:3308</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="platform"><code class="tsd-tag">Optional</code><span>platform</span><a href="#platform" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">platform</span><span class="tsd-signature-symbol">?:</span> <a href="../modules/icqq.html" class="tsd-signature-type tsd-kind-namespace">icqq</a><span class="tsd-signature-symbol">.</span><a href="../enums/icqq.Platform.html" class="tsd-signature-type tsd-kind-enum">Platform</a></div>
 <div class="tsd-comment tsd-typography"><p>登录设备，默认为安卓手机</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3310">icqq.d.ts:3310</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3310">icqq.d.ts:3310</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="reconn_interval"><code class="tsd-tag">Optional</code><span>reconn_<wbr/>interval</span><a href="#reconn_interval" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">reconn_interval</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">number</span></div>
@@ -112,28 +112,28 @@
 设置为0则不会自动重连，然后你可以监听此事件自己处理</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3325">icqq.d.ts:3325</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3325">icqq.d.ts:3325</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="resend"><code class="tsd-tag">Optional</code><span>resend</span><a href="#resend" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">resend</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">boolean</span></div>
 <div class="tsd-comment tsd-typography"><p>被风控时是否尝试用分片发送，默认<code>true</code></p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3318">icqq.d.ts:3318</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3318">icqq.d.ts:3318</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="sign_api_addr"><code class="tsd-tag">Optional</code><span>sign_<wbr/>api_<wbr/>addr</span><a href="#sign_api_addr" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">sign_api_addr</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>签名服务器地址，未配置可能会导致登录失败和无法收发消息</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3329">icqq.d.ts:3329</a></li></ul></aside></section>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3329">icqq.d.ts:3329</a></li></ul></aside></section>
 <section class="tsd-panel tsd-member">
 <h3 class="tsd-anchor-link" id="ver"><code class="tsd-tag">Optional</code><span>ver</span><a href="#ver" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="../assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <div class="tsd-signature"><span class="tsd-kind-property">ver</span><span class="tsd-signature-symbol">?:</span> <span class="tsd-signature-type">string</span></div>
 <div class="tsd-comment tsd-typography"><p>使用版本，仅在对应platform中有多个版本是有效，不填则使用最新版本</p>
 </div><aside class="tsd-sources">
 <ul>
-<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/29c07d3d0298a4a9723be0a1e22b29db67b90050/icqq.d.ts#L3312">icqq.d.ts:3312</a></li></ul></aside></section></section></details></div>
+<li>Defined in <a href="https://github.com/KaguyaJs/TRSS-Yunzai-Types/blob/c8614bc26a3662d7dcd24d9cb36cc5728c71b6ca/icqq.d.ts#L3312">icqq.d.ts:3312</a></li></ul></aside></section></section></details></div>
 <div class="col-sidebar">
 <div class="page-menu">
 <div class="tsd-navigation settings">
