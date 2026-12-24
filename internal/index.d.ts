@@ -64,23 +64,24 @@ export type Recordable<T = any> = Record<string, T>;
 export type Join<K extends string, P extends string> =
   P extends "" ? K : `${K}.${P}`;
 
-/** 
- * 获取对象 T 中所有属性路径的联合类型（递归），如果是数组类型则不处理。
- * 适用于提取对象的深层属性路径。
+/**
+ * 获取对象的字段路径。数组作为一个字段，子表单还可以选取对象本身。
  * @example 
  * type Paths = ObjectPaths<{ a: { b: { c: number } } }>; // 'a.b.c'
  */
-export type ObjectPaths<T> =
-  T extends readonly any[] 
-    ? never 
-    : {
-        [K in keyof T & string]:
-          T[K] extends readonly any[] 
-            ? K 
-            : T[K] extends object 
-              ? Join<K, ObjectPaths<T[K]>>
-              : K
-      }[keyof T & string];
+export type ObjectPaths<T, IncludeObjects extends boolean = false, Seen = never> =
+  T extends readonly unknown[] ? never :
+  string extends keyof T ? string :
+  T extends Seen ? never : {
+    [K in keyof T & string]: PropertyPaths<K, T[K], IncludeObjects, Seen | T>
+  }[keyof T & string];
+
+/** 分发可选字段的联合类型，保留原来的字段名，也允许访问其下的路径。 */
+type PropertyPaths<K extends string, V, IncludeObjects extends boolean, Seen> =
+  V extends readonly unknown[] ? K :
+  V extends object
+    ? (IncludeObjects extends true ? K : never) | Join<K, ObjectPaths<V, IncludeObjects, Seen>>
+    : K;
 
 /** 
  * 根据路径字符串 P 获取对象 T 中对应路径的值类型（递归）。
@@ -91,32 +92,30 @@ export type PathValue<
   T,
   P extends string
 > =
-  P extends `${infer K}.${infer Rest}` 
-    ? K extends keyof T 
-      ? PathValue<T[K], Rest> 
-      : never 
-    : P extends keyof T 
-      ? T[P] 
-      : never;
+  T extends null | undefined ? undefined :
+  P extends keyof T ? T[P] :
+  P extends `${infer K}.${infer Rest}`
+    ? K extends keyof T ? PathValue<T[K], Rest> : never
+    : never;
 
-/** 
- * 将对象 T 的所有属性路径展平成一个以路径为键、属性值为值的对象类型。
- * 生成的路径是以点（.）分隔的字符串。
+/** 按路径生成键值对，数组和只读数组保留原来的值类型。 */
+type FlatFields<T, Prefix extends string> = {
+  [P in ObjectPaths<T> as Prefix extends "" ? P : Join<Prefix, P>]: PathValue<T, P>
+}
+
+/** 可选字段及其下级路径允许从表单数据中省略。 */
+type OptionalFields<T> = {
+  [K in keyof T]-?: undefined extends T[K] ? K : never
+}[keyof T]
+
+/**
+ * 将对象的字段展平为点分路径，字段值和可选性由原配置推断。
  * @example 
  * type Flattened = PathRecord<{ a: { b: number, c: string } }>; 
  * // { 'a.b': number, 'a.c': string }
  */
-export type PathRecord<T, Prefix extends string = ""> = {
-  [K in keyof T & string]:
-    T[K] extends object
-      ? PathRecord<
-          T[K],
-          Prefix extends "" ? K : `${Prefix}.${K}`
-        >
-      : {
-          [P in Prefix extends "" ? K : `${Prefix}.${K}`]: T[K]
-        }
-}[keyof T & string];
+export type PathRecord<T, Prefix extends string = ""> =
+  Optional<FlatFields<T, Prefix>, OptionalFields<FlatFields<T, Prefix>>>
 
 /**
  * 排除 数组 T 的前 N 项

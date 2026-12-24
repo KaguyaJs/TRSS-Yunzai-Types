@@ -11,7 +11,7 @@
 
 > 💡 让 JavaScript 项目也能获得接近 TypeScript 的智能提示与类型补全
 
-插件开发推荐使用 [TRSS-Yunzai Frok版](https://github.com/KaguyaJs/TRSS-Yunzai)
+插件开发推荐使用 [TRSS-Yunzai Fork 版](https://github.com/KaguyaJs/TRSS-Yunzai)
 
 [插件开发参考文档](https://yunzai-bot.com/dev/) | [TS插件示例模板](https://github.com/KaguyaJs/Yunzai-Plugin-Example-TS) | [TS插件实例参考](https://github.com/KaguyaJs/Yunzai-DF-Plugin)
 
@@ -90,6 +90,67 @@ pnpm add -D @kaguyajs/trss-yunzai-types
 
 ## 在项目中使用
 
+### 锅巴配置表单
+
+传给 `guoba.ConfigInfo<T>` 的 `T` 是插件读取的配置类型。编辑表单时先填写 `component`，再输入 `componentProps`，编辑器就会提示对应参数和中文说明。嵌套字段使用点分路径，`GSubForm` 中的字段相对于单条记录填写。
+
+```ts
+import type { guoba } from "@kaguyajs/trss-yunzai-types"
+
+interface Config {
+  server: { port: number }
+  accounts: { name: string }[]
+}
+
+const schemas = [
+  {
+    field: "server.port",
+    label: "端口",
+    component: "InputNumber",
+    componentProps: { min: 1, max: 65535, precision: 0 }
+  },
+  {
+    field: "accounts",
+    label: "账号",
+    component: "GSubForm",
+    componentProps: {
+      multiple: true,
+      schemas: [{ field: "name", label: "名称", component: "Input" }]
+    }
+  }
+] satisfies guoba.FormSchema<Config>[]
+
+const configInfo: guoba.ConfigInfo<Config> = {
+  schemas,
+  getConfigData: () => ({ server: { port: 8080 }, accounts: [] }),
+  setConfigData(data, { Result }) {
+    const port = data["server.port"] // number
+    const accounts = data.accounts // { name: string }[]
+    // 在此将 port 和 accounts 保存到插件配置
+    return Result.ok(null)
+  }
+}
+```
+
+单独复用参数时可用 `guoba.ComponentProps<"InputNumber">`。原有的 `guoba.Schema<"server.port">` 和 `guoba.Schemas<Config>` 仍可使用，单项也可以指定第二个泛型，例如 `guoba.Schema<"server.port", "InputNumber">`。如果通过 `@types/trss-yunzai` 别名安装，请从 `"trss-yunzai"` 导入类型。
+
+JavaScript 项目可以通过 JSDoc 获得相同的字段补全和悬停说明。
+
+```js
+/** @typedef {{ server: { port: number } }} Config */
+/** @type {import("@kaguyajs/trss-yunzai-types").guoba.FormSchema<Config>[]} */
+const schemas = [
+  {
+    field: "server.port",
+    label: "端口",
+    component: "InputNumber",
+    componentProps: { min: 1, max: 65535, precision: 0 }
+  }
+]
+```
+
+### 插件事件
+
 如果想要获得更加准确的 e 事件类型，需要使用plugin泛型
 
 在 TypeScript 中：
@@ -136,7 +197,7 @@ export class Example extends plugin<'message.group'> {
   
   // 或者直接使用 this.e
   async Hello() {
-    if (e.isMaster) {
+    if (this.e.isMaster) {
       await this.e.reply("Hello Master!")
     } else {
       await this.e.reply(`Hello ${this.e.user_id}!`)
@@ -204,7 +265,7 @@ async abc(e: typeof this.e) {
     e.group.muteMember(12345, 600) // ✅ 显示函数类型
   }
   if (e.isPrivate) {
-    e.frined.nickname // ✅ 正确显示类型与注释
+    e.friend.nickname // ✅ 正确显示类型与注释
     e.friend.getAvatarUrl() // ✅ 正确显示函数类型与描述
   }
 }
