@@ -3,34 +3,64 @@ import type { ChildProcess, ExecOptions as BaseExecOptions, SpawnOptions } from 
 import type { Level } from "level"
 import type { InspectOptions } from "node:util"
 
+/** 外部命令的执行结果，包含文本和原始字节。 */
 export interface ExecResult {
+  /** 命令执行异常，正常完成时为 null */
   error: Error | null
+  /** 命令的标准输出文本 */
   stdout: string
+  /** 命令的标准错误文本 */
   stderr: string
-  raw: { stdout: Buffer; stderr: Buffer }
+  /** 未解码的原始输出 */
+  raw: {
+    /** 标准输出的原始字节 */
+    stdout: Buffer;
+    /** 标准错误的原始字节 */
+    stderr: Buffer
+  }
 }
 
+/** 文件下载或写入完成后的来源、路径和内容。 */
 export interface DownloadResult {
+  /** 来源地址 */
   url: string
+  /** 文件保存路径 */
   file: string
+  /** 下载的文件内容 */
   buffer: Buffer | string
 }
 
+/** 文件识别结果，包含识别到的格式和文件摘要。 */
 export interface FileTypeResult {
+  /** 原文件地址 */
   url?: string
+  /** 文件名称 */
   name: string
+  /** 文件的原始字节 */
   buffer?: Buffer | string
-  type?: { ext?: string; mime?: string }
+  /** 识别到的扩展名和媒体类型 */
+  type?: {
+    /** 文件扩展名 */
+    ext?: string;
+    /** 文件的 MIME 媒体类型 */
+    mime?: string
+  }
+  /** 文件内容的 MD5 摘要 */
   md5?: string
 }
 
+/** 数据转为 Buffer 时允许的来源和大小限制 */
 export type BufferOptions = {
+  /** 是否允许读取网络地址 */
   http?: boolean;
+  /** 是否允许读取本地文件 */
   file?: boolean;
+  /** 允许读取的数据大小上限 */
   size?: number;
   [k: string]: any
 }
 
+/** 执行外部命令时使用的选项，包括工作目录、环境变量和日志设置。 */
 export interface ExecOptions extends BaseExecOptions {
   /** 
    * 安静输出 
@@ -40,6 +70,7 @@ export interface ExecOptions extends BaseExecOptions {
   quiet?: boolean
 }
 
+/** 启动子进程时使用的选项，包括工作目录、环境变量和日志设置。 */
 export interface CmdStartOptions extends SpawnOptions {
   /** 
  * 安静输出 
@@ -49,9 +80,7 @@ export interface CmdStartOptions extends SpawnOptions {
   quiet?: boolean
 }
 
-/**
- * Utils
- */
+/** 云崽提供的日志、文件、命令和异步工具方法。 */
 export declare class Utils {
   /** 用于 sleep 的 symbol */
   sleepTimeout: symbol
@@ -125,7 +154,10 @@ export declare class Utils {
    * @param parent_key 在 parent_map 中用于存储当前 map 的键
    * @param map 要包装的 Map
    */
-  makeMap(parent_map: Map<any, any> & { db?: any }, parent_key: string, map: Map<any, any>): Map<any, any>
+  makeMap(parent_map: Map<any, any> & {
+    /** 保存此映射数据的 Level 数据库实例 */
+    db?: any
+  }, parent_key: string, map: Map<any, any>): Map<any, any>
 
   /** 
    * 将值写入 map（支持 value 为 Map），并持久化到 map.db
@@ -134,7 +166,10 @@ export declare class Utils {
    * @param key 要设置的键
    * @param value 要设置的值
    */
-  setMap(map: Map<any, any> & { db?: any }, set: (k: any, v: any) => any, key: any, value: any): Promise<Map<any, any>>
+  setMap(map: Map<any, any> & {
+    /** 保存此映射数据的 Level 数据库实例 */
+    db?: any
+  }, set: (k: any, v: any) => any, key: any, value: any): Promise<Map<any, any>>
 
   /** 
    * 从 map 中删除并同时删除 db 中的键
@@ -143,7 +178,10 @@ export declare class Utils {
    * @param key 要删除的键
    * @returns 删除是否成功
    */
-  delMap(map: Map<any, any> & { db?: any }, del: (k: any) => boolean, key: any): Promise<boolean>
+  delMap(map: Map<any, any> & {
+    /** 保存此映射数据的 Level 数据库实例 */
+    db?: any
+  }, del: (k: any) => boolean, key: any): Promise<boolean>
 
   /** 
    * 从目录导入数据到 Map（用于初始化），并删除源文件
@@ -159,7 +197,10 @@ export declare class Utils {
    * @param dir leveldb 存储的目录路径
    * @returns  包含 db 属性的 Map
    */
-  getMap(dir: string): Promise<Map<any, any> & { db: Level }>
+  getMap(dir: string): Promise<Map<any, any> & {
+    /** 保存此映射数据的 Level 数据库实例 */
+    db: Level
+  }>
 
   /** 
    * 把任意值转换为字符串，特殊处理 Buffer/Error 等 
@@ -214,7 +255,12 @@ export declare class Utils {
    * @param opts 选项（可选）
    * @returns 文件类型检测结果对象
    */
-  fileType(data: { file: Buffer | string; name?: string }, opts?: BufferOptions): Promise<FileTypeResult>
+  fileType(data: {
+    /** 要识别的文件路径、内容或字节数据 */
+    file: Buffer | string;
+    /** 供文件类型识别使用的文件名 */
+    name?: string
+  }, opts?: BufferOptions): Promise<FileTypeResult>
 
   /**
    * 执行外部命令（支持字符串或数组）
@@ -286,15 +332,16 @@ export declare class Utils {
    * }
    */
   sleep(time: number): Promise<void>
+  /** 等待指定毫秒数，传入 Promise 时由最先完成的一方决定返回结果。 */
   sleep<T>(time: number, promise: Promise<T>): Promise<T>
+  /** 等待指定毫秒数，传入 Promise 时由最先完成的一方决定返回结果。 */
   sleep<T>(time: number, promise?: Promise<T>): Promise<T | void>
 
   /**
-   * 防抖：返回包装后的函数（返回值为 Promise）
-   * func: 被包装的函数
+   * 为同步或异步函数添加防抖处理，保留原函数的参数类型。
    * @param func 要进行防抖处理的函数
    * @param time 防抖的等待时间（毫秒，默认为 300ms）
-   * @returns 返回一个包装后的函数，调用该函数会返回一个 Promise
+   * @returns 防抖后的函数。每次调用都返回一个 Promise，成功时得到原函数的最终结果。
    */
-  debounce<T extends (...args: any[]) => any>(func: T, time?: number): (...args: Parameters<T>) => Promise<ReturnType<T>>
+  debounce<T extends (...args: any[]) => any>(func: T, time?: number): (...args: Parameters<T>) => Promise<Awaited<ReturnType<T>>>
 }
