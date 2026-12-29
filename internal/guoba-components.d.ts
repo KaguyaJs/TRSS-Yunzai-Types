@@ -175,6 +175,18 @@ interface SubFormProps<Row extends Recordable> {
   onChange?: (value: Row | Row[]) => void
 }
 
+/** 可折叠配置区域的参数。子 schema 仍使用外层表单的字段路径。 */
+interface CollapseProps<Row extends Recordable> {
+  /** 折叠区域中的配置项 */
+  schemas?: Schemas<Row>
+  /** 是否默认展开，默认收起 */
+  defaultExpand?: boolean
+  /** 是否允许点击标题切换，默认为 true。设为 false 时始终展开 */
+  canExpand?: boolean
+  /** 标题右侧的帮助提示 */
+  helpMessage?: string | string[]
+}
+
 /** 定时任务表达式编辑器参数 */
 interface CronProps extends ValueProps<string | readonly string[]> {
   /** 未填写时显示的 Cron 表达式示例或提示文字 */
@@ -349,6 +361,8 @@ interface Components<Row extends Recordable> extends AntComponentProps {
   SOFT_GROUP_BEGIN: {}
   /** 可编辑对象或对象数组的子表单 */
   GSubForm: SubFormProps<Row>
+  /** 可点击展开或收起的配置区域 */
+  GCollapse: CollapseProps<Row>
   /** 颜色选择器，根据传入的颜色字符串识别格式 */
   GColorPicker: {
     /** 当前颜色，支持 RGB、RGBA、十六进制颜色字符串 */
@@ -458,7 +472,7 @@ interface Components<Row extends Recordable> extends AntComponentProps {
 /** 锅巴表单支持的组件名 */
 export type ComponentType = keyof Components<Recordable>
 
-/** 组件名与参数的对应关系，Row 为子表单的单条记录类型 */
+/** 组件名与参数的对应关系，Row 为子表单的单条记录类型或折叠组所在的表单类型 */
 export type ComponentPropsMap<Row extends Recordable = Recordable> = {
   [C in keyof Components<Row>]: Components<Row>[C] & {
     /** 控件的元素 ID */

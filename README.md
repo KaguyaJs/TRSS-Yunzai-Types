@@ -36,7 +36,7 @@
 除了上述全局声明，包入口还导出了以下模块类型供按需引入：
 
 - **根导出**：`Bot`、`Yunzai`、`Client`、`Adapter`、`BotUin`、`Plugin`、`PluginOptions`、`PluginRule`、`PluginTask`、`HandlerConfig`、`MessageEvent`、`GroupMessageEvent`、`PrivateMessageEvent`、`CustomEvent`、`Event`、`EventKeys`、`Logger`、`Segment`、`Redis`、`Utils` 等。
-- **`guoba` 命名空间**：`SupportGuoba`、`SupportGuobaFnc`、`PluginInfo`、`ConfigInfo`、`FormSchema`、`Schemas`、`Schema`、`ComponentProps`、`ComponentPropsMap`、`Result` 等，覆盖 42 个锅巴表单组件参数类型，支持点分路径与 `GSubForm` 子表单泛型推断。
+- **`guoba` 命名空间**：`SupportGuoba`、`SupportGuobaFnc`、`PluginInfo`、`ConfigInfo`、`FormSchema`、`Schemas`、`Schema`、`ComponentProps`、`ComponentPropsMap`、`Result` 等，覆盖 43 个锅巴表单组件参数类型，支持点分路径与 `GSubForm` 子表单泛型推断。
 - **`icqq` 命名空间**：ICQQ 协议的事件字典 `EventMap`、消息段、联系人、好友、群及群成员等完整协议类型。
 
 ---
@@ -239,8 +239,9 @@ logger.mark(cached)
 将插件的配置类型 `Config` 传给 `guoba.ConfigInfo<Config>` 与 `guoba.FormSchema<Config>[]` 后：
 
 - `field` 会自动补全并校验嵌套点分路径（如 `"server.port"`）；
-- 先填写 `component` 后，`componentProps`（含静态对象与回调函数写法）会按组件自动提示 42 种表单组件对应的参数及中文说明；
+- 先填写 `component` 后，`componentProps`（含静态对象与回调函数写法）会按组件自动提示 43 种表单组件对应的参数及中文说明；
 - `GSubForm` 子表单内部的 `schemas` 会自动推断为数组元素或子对象的字段类型；
+- `GCollapse` 用 `label` 作为标题，将需要折叠的配置项放入 `componentProps.schemas`，字段路径沿用当前表单。默认收起，点击标题可展开，设置 `defaultExpand: true` 可默认展开；
 - `setConfigData(data, { Result })` 中的 `data` 会按点分路径精确保留原始字段类型。
 
 #### TypeScript 示例
@@ -255,10 +256,16 @@ interface Config {
 
 const schemas = [
   {
-    field: "server.port",
-    label: "端口",
-    component: "InputNumber",
-    componentProps: { min: 1, max: 65535, precision: 0 }
+    label: "高级配置",
+    component: "GCollapse",
+    componentProps: {
+      schemas: [{
+        field: "server.port",
+        label: "端口",
+        component: "InputNumber",
+        componentProps: { min: 1, max: 65535, precision: 0 }
+      }]
+    }
   },
   {
     field: "accounts",

@@ -103,7 +103,7 @@ type WithAttrs<Props> = Props & Recordable & {
 }
 /** 根据组件名和字段路径选择组件参数。 */
 type SchemaProps<Field extends string, C extends ComponentType, T extends Recordable> =
-  WithAttrs<ComponentProps<C, C extends "GSubForm" ? RowOf<T, Field> : Recordable>>
+  WithAttrs<ComponentProps<C, C extends "GSubForm" ? RowOf<T, Field> : C extends "GCollapse" ? T : Recordable>>
 
 /** 只有子表单需要按字段区分记录类型，普通组件共享同一组字段路径。 */
 type SubFormSchema<T extends Recordable> = Schema<never, "GSubForm", T> | {

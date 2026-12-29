@@ -39,6 +39,14 @@ const tagProps: guoba.ComponentProps<"GTags"> = {
 
 const schemas: guoba.Schemas<Config> = [
   { component: "SOFT_GROUP_BEGIN", label: "服务" },
+  {
+    label: "高级配置",
+    component: "GCollapse",
+    componentProps: {
+      defaultExpand: false,
+      schemas: [{ field: "server.port", component: "InputNumber", label: "端口", componentProps: { min: 1 } }]
+    }
+  },
   { component: "Divider", label: "服务", componentProps: { orientation: "left" } },
   legacy, port,
   { field: "enabled", label: "启用", component: "Switch", componentProps: { checkedChildren: "开" } },
@@ -69,7 +77,13 @@ const schemas: guoba.Schemas<Config> = [
       multiple: true,
       listModalProps: { width: 640 },
       schemas: [
-        { field: "name", component: "Input", label: "名称" },
+        {
+          component: "GCollapse", label: "账号信息",
+          componentProps: ({ formModel }) => ({
+            defaultExpand: !formModel.name,
+            schemas: [{ field: "name", component: "Input", label: "名称" }]
+          })
+        },
         {
           field: "rules", component: "GSubForm", label: "规则",
           componentProps: { schemas: [{ field: "limit", component: "InputNumber", label: "上限" }] }
@@ -125,6 +139,7 @@ const defaults: guoba.Schemas = [
 const props = {
   SOFT_GROUP_BEGIN: {},
   GSubForm: { alwaysArray: true, modalProps: { title: "账号" } },
+  GCollapse: { defaultExpand: false, canExpand: true, schemas: [{ field: "any.path", component: "InputNumber", label: "端口" }] },
   GColorPicker: { value: "#abc" },
   EasyCron: { hideSecond: true, remote: (cron, now, done) => done(cron + now) },
   GTags: tagProps,
@@ -196,6 +211,10 @@ const invalid: guoba.Schemas<Config> = [
   { label: "精度", component: "InputNumber", componentProps: () => ({ precision: false }) },
   // @ts-expect-error 子表单字段相对于数组元素
   { field: "accounts", label: "账号", component: "GSubForm", componentProps: { schemas: [{ field: "enabled", component: "Switch", label: "启用" }] } },
+  // @ts-expect-error 折叠组内的字段仍须匹配当前配置的路径
+  { label: "高级配置", component: "GCollapse", componentProps: { schemas: [{ field: "server.missing", component: "Input", label: "错误路径" }] } },
+  // @ts-expect-error 折叠组的展开状态必须是布尔值
+  { label: "高级配置", component: "GCollapse", componentProps: () => ({ defaultExpand: "false" }) },
   // @ts-expect-error 不允许未知的选择模式
   { label: "选项", component: "Select", componentProps: { mode: "many" } },
   // @ts-expect-error 最大选择数量必须是数字
